@@ -1,0 +1,1102 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>闽粤三宝家庭跳绳记录</title>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --primary: #FF6B35;
+    --primary-dark: #E55A2B;
+    --secondary: #004E89;
+    --accent: #FFD700;
+    --accent-glow: #FFB800;
+    --bg-start: #0a0e1a;
+    --bg-end: #1a1a2e;
+    --card-bg: rgba(255,255,255,0.06);
+    --card-border: rgba(255,255,255,0.08);
+    --text: #f0f0f0;
+    --text-dim: rgba(255,255,255,0.55);
+    --text-bright: #fff;
+    --success: #2ecc71;
+    --danger: #e74c3c;
+    --danger-hover: #c0392b;
+    --radius: 14px;
+    --radius-sm: 10px;
+    --shadow: 0 8px 32px rgba(0,0,0,0.3);
+  }
+  html { font-size: 16px; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "PingFang SC", "Microsoft YaHei", sans-serif;
+    background: linear-gradient(145deg, var(--bg-start) 0%, var(--bg-end) 100%);
+    color: var(--text);
+    min-height: 100vh;
+    padding-bottom: 60px;
+    overflow-x: hidden;
+  }
+  body::before {
+    content: '';
+    position: fixed;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: radial-gradient(ellipse at 20% 30%, rgba(255,107,53,0.08) 0%, transparent 55%),
+                radial-gradient(ellipse at 80% 70%, rgba(0,78,137,0.10) 0%, transparent 55%);
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  /* ---------- HEADER ---------- */
+  .header {
+    position: relative;
+    z-index: 1;
+    background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+    padding: 24px 20px 18px;
+    text-align: center;
+    box-shadow: 0 4px 30px rgba(255,107,53,0.3);
+  }
+  .header h1 {
+    font-size: 1.5rem;
+    font-weight: 800;
+    letter-spacing: 2px;
+    color: #fff;
+    text-shadow: 0 2px 8px rgba(0,0,0,0.2);
+  }
+  .header .sub {
+    font-size: 0.85rem;
+    opacity: 0.85;
+    margin-top: 4px;
+    letter-spacing: 4px;
+  }
+  .header .music-toggle {
+    position: absolute;
+    right: 16px;
+    top: 50%;
+    transform: translateY(-50%);
+    background: rgba(255,255,255,0.15);
+    border: none;
+    color: #fff;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    cursor: pointer;
+    font-size: 1.2rem;
+    transition: background 0.2s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .header .music-toggle:hover { background: rgba(255,255,255,0.25); }
+
+  /* ---------- SCROLLING BANNER ---------- */
+  .banner-wrap {
+    position: relative;
+    z-index: 1;
+    background: rgba(255,215,0,0.08);
+    border-bottom: 1px solid rgba(255,215,0,0.12);
+    overflow: hidden;
+    height: 44px;
+    display: flex;
+    align-items: center;
+  }
+  .banner-track {
+    display: flex;
+    white-space: nowrap;
+    animation: scrollBanner 32s linear infinite;
+  }
+  .banner-track span {
+    padding: 0 48px;
+    font-size: 0.9rem;
+    color: var(--accent);
+    letter-spacing: 2px;
+    font-weight: 500;
+    flex-shrink: 0;
+  }
+  @keyframes scrollBanner {
+    0% { transform: translateX(0); }
+    100% { transform: translateX(-50%); }
+  }
+
+  /* ---------- CONTAINER ---------- */
+  .container {
+    position: relative;
+    z-index: 1;
+    max-width: 520px;
+    margin: 0 auto;
+    padding: 20px 16px;
+  }
+
+  /* ---------- CARDS ---------- */
+  .card {
+    background: var(--card-bg);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid var(--card-border);
+    border-radius: var(--radius);
+    padding: 20px;
+    margin-bottom: 16px;
+    box-shadow: var(--shadow);
+  }
+  .card-title {
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    color: var(--text-dim);
+    margin-bottom: 14px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  /* ---------- MEMBER PICKER ---------- */
+  .member-grid {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 8px;
+  }
+  .member-btn {
+    background: rgba(255,255,255,0.05);
+    border: 2px solid transparent;
+    border-radius: var(--radius-sm);
+    padding: 12px 4px;
+    cursor: pointer;
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--text-dim);
+    transition: all 0.2s;
+    text-align: center;
+    line-height: 1.3;
+  }
+  .member-btn:hover {
+    background: rgba(255,255,255,0.08);
+    color: var(--text);
+  }
+  .member-btn.active {
+    border-color: var(--primary);
+    background: rgba(255,107,53,0.2);
+    color: var(--text-bright);
+    box-shadow: 0 0 20px rgba(255,107,53,0.15);
+  }
+
+  /* ---------- TIME PICKER ---------- */
+  .time-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+  }
+  .time-btn {
+    background: rgba(255,255,255,0.05);
+    border: 2px solid transparent;
+    border-radius: var(--radius-sm);
+    padding: 12px 8px;
+    cursor: pointer;
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: var(--text-dim);
+    transition: all 0.2s;
+    text-align: center;
+  }
+  .time-btn:hover {
+    background: rgba(255,255,255,0.08);
+    color: var(--text);
+  }
+  .time-btn.active {
+    border-color: var(--secondary);
+    background: rgba(0,78,137,0.25);
+    color: var(--text-bright);
+    box-shadow: 0 0 20px rgba(0,78,137,0.15);
+  }
+
+  /* ---------- SCORE INPUT ---------- */
+  .score-row {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+  }
+  .score-row input {
+    flex: 1;
+    background: rgba(255,255,255,0.07);
+    border: 1px solid var(--card-border);
+    border-radius: var(--radius-sm);
+    padding: 14px 16px;
+    font-size: 1.3rem;
+    font-weight: 700;
+    color: var(--text-bright);
+    outline: none;
+    transition: border-color 0.2s;
+    min-width: 0;
+  }
+  .score-row input:focus {
+    border-color: var(--primary);
+  }
+  .score-row input::placeholder {
+    color: var(--text-dim);
+    font-weight: 400;
+    font-size: 0.9rem;
+  }
+  .score-row .unit {
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: var(--text-dim);
+    flex-shrink: 0;
+  }
+  .btn-save {
+    background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+    border: none;
+    border-radius: var(--radius-sm);
+    padding: 14px 24px;
+    font-size: 1rem;
+    font-weight: 700;
+    color: #fff;
+    cursor: pointer;
+    transition: transform 0.15s, box-shadow 0.2s;
+    white-space: nowrap;
+    flex-shrink: 0;
+    letter-spacing: 1px;
+  }
+  .btn-save:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 6px 20px rgba(255,107,53,0.35);
+  }
+  .btn-save:active {
+    transform: translateY(0);
+  }
+  .btn-save:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+    transform: none;
+    box-shadow: none;
+  }
+
+  /* ---------- PERSONAL BEST ---------- */
+  .pb-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+  }
+  .pb-item {
+    background: rgba(255,215,0,0.06);
+    border: 1px solid rgba(255,215,0,0.12);
+    border-radius: var(--radius-sm);
+    padding: 14px 8px;
+    text-align: center;
+  }
+  .pb-item .pb-time {
+    font-size: 0.75rem;
+    color: var(--text-dim);
+    letter-spacing: 1px;
+  }
+  .pb-item .pb-score {
+    font-size: 1.5rem;
+    font-weight: 800;
+    color: var(--accent);
+    margin-top: 4px;
+    line-height: 1.2;
+    text-shadow: 0 0 20px rgba(255,215,0,0.2);
+  }
+  .pb-item .pb-unit {
+    font-size: 0.75rem;
+    color: var(--accent);
+    opacity: 0.7;
+    margin-left: 2px;
+  }
+  .pb-empty {
+    font-size: 0.8rem;
+    color: var(--text-dim);
+    padding: 8px 0;
+    text-align: center;
+  }
+  .pb-member-name {
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--text-bright);
+    margin-bottom: 10px;
+    text-align: center;
+  }
+
+  /* ---------- HISTORY ---------- */
+  .history-list { list-style: none; }
+  .history-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 12px 0;
+    border-bottom: 1px solid rgba(255,255,255,0.05);
+    gap: 8px;
+  }
+  .history-item:last-child { border-bottom: none; }
+  .history-item .hi-left {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-width: 0;
+    flex: 1;
+  }
+  .history-item .hi-avatar {
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.85rem;
+    font-weight: 700;
+    flex-shrink: 0;
+  }
+  .history-item .hi-info {
+    min-width: 0;
+  }
+  .history-item .hi-info .hi-name {
+    font-weight: 600;
+    font-size: 0.9rem;
+  }
+  .history-item .hi-info .hi-meta {
+    font-size: 0.75rem;
+    color: var(--text-dim);
+    margin-top: 2px;
+  }
+  .history-item .hi-score {
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: var(--text-bright);
+    flex-shrink: 0;
+    margin-right: 8px;
+  }
+  .history-item .hi-score .hi-unit {
+    font-size: 0.75rem;
+    font-weight: 400;
+    color: var(--text-dim);
+  }
+  .btn-del {
+    background: rgba(231,76,60,0.12);
+    border: none;
+    border-radius: 50%;
+    width: 34px;
+    height: 34px;
+    cursor: pointer;
+    font-size: 1rem;
+    color: var(--danger);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background 0.2s;
+    flex-shrink: 0;
+  }
+  .btn-del:hover { background: rgba(231,76,60,0.25); }
+
+  .history-empty {
+    text-align: center;
+    padding: 30px 0;
+    color: var(--text-dim);
+    font-size: 0.9rem;
+  }
+  .history-empty span { font-size: 2rem; display: block; margin-bottom: 8px; }
+
+  /* ---------- TOAST ---------- */
+  .toast-container {
+    position: fixed;
+    top: 80px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 999;
+    pointer-events: none;
+  }
+  .toast {
+    background: rgba(46,204,113,0.92);
+    backdrop-filter: blur(8px);
+    color: #fff;
+    padding: 12px 24px;
+    border-radius: 30px;
+    font-weight: 600;
+    font-size: 0.9rem;
+    box-shadow: 0 8px 30px rgba(46,204,113,0.3);
+    animation: toastIn 0.35s ease, toastOut 0.4s ease 2.2s forwards;
+    margin-bottom: 8px;
+    text-align: center;
+  }
+  @keyframes toastIn {
+    from { opacity: 0; transform: translateY(-20px) scale(0.9); }
+    to { opacity: 1; transform: translateY(0) scale(1); }
+  }
+  @keyframes toastOut {
+    from { opacity: 1; transform: translateY(0) scale(1); }
+    to { opacity: 0; transform: translateY(-20px) scale(0.9); }
+  }
+  .toast.toast-del {
+    background: rgba(231,76,60,0.92);
+    box-shadow: 0 8px 30px rgba(231,76,60,0.3);
+  }
+
+  /* ---------- RESPONSIVE ---------- */
+  @media (max-width: 420px) {
+    .header h1 { font-size: 1.2rem; }
+    .member-btn { font-size: 0.75rem; padding: 10px 2px; }
+    .time-btn { font-size: 0.85rem; padding: 10px 4px; }
+    .score-row { flex-wrap: wrap; }
+    .btn-save { width: 100%; text-align: center; }
+    .score-row .unit { display: none; }
+    .pb-item .pb-score { font-size: 1.2rem; }
+    .card { padding: 16px; }
+    .container { padding: 16px 12px; }
+  }
+
+  /* ---------- CONFETTI OVERLAY (for new records) ---------- */
+  .confetti-container {
+    position: fixed;
+    top: 0; left: 0; right: 0; bottom: 0;
+    pointer-events: none;
+    z-index: 998;
+    overflow: hidden;
+  }
+  .confetti-piece {
+    position: absolute;
+    width: 10px;
+    height: 10px;
+    top: -20px;
+    animation: confettiFall linear forwards;
+  }
+  @keyframes confettiFall {
+    0% { transform: translateY(0) rotate(0deg); opacity: 1; }
+    100% { transform: translateY(110vh) rotate(720deg); opacity: 0; }
+  }
+
+  /* music indicator pulse */
+  .music-indicator {
+    display: inline-block;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    margin-right: 6px;
+    vertical-align: middle;
+  }
+  .music-indicator.on { background: var(--success); box-shadow: 0 0 8px rgba(46,204,113,0.5); }
+  .music-indicator.off { background: var(--text-dim); }
+
+  /* filter bar */
+  .filter-bar {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+    margin-bottom: 12px;
+  }
+  .filter-btn {
+    background: rgba(255,255,255,0.04);
+    border: 1px solid transparent;
+    border-radius: 20px;
+    padding: 6px 14px;
+    font-size: 0.78rem;
+    cursor: pointer;
+    color: var(--text-dim);
+    transition: all 0.2s;
+  }
+  .filter-btn:hover { background: rgba(255,255,255,0.08); color: var(--text); }
+  .filter-btn.active {
+    background: rgba(255,107,53,0.15);
+    border-color: var(--primary);
+    color: var(--primary);
+  }
+
+  /* stats summary */
+  .stats-summary {
+    display: flex;
+    gap: 6px;
+    margin-bottom: 10px;
+    flex-wrap: wrap;
+  }
+  .stats-summary .stat-chip {
+    background: rgba(255,255,255,0.04);
+    border-radius: 20px;
+    padding: 4px 12px;
+    font-size: 0.75rem;
+    color: var(--text-dim);
+  }
+  .stats-summary .stat-chip strong { color: var(--text-bright); }
+</style>
+</head>
+<body>
+
+<!-- ====== HEADER ====== -->
+<header class="header">
+  <h1>🏃 闽粤三宝家庭跳绳记录</h1>
+  <div class="sub">✦ 运动创造价值 ✦</div>
+  <button class="music-toggle" id="musicToggle" title="音乐开关">🔊</button>
+</header>
+
+<!-- ====== SCROLLING BANNER ====== -->
+<div class="banner-wrap">
+  <div class="banner-track" id="bannerTrack"></div>
+</div>
+
+<!-- ====== MAIN CONTENT ====== -->
+<div class="container">
+
+  <!-- MEMBER SELECTION -->
+  <div class="card">
+    <div class="card-title">👤 选择成员</div>
+    <div class="member-grid" id="memberGrid"></div>
+  </div>
+
+  <!-- TIME + SCORE -->
+  <div class="card">
+    <div class="card-title">⏱️ 选择时间 &amp; 输入成绩</div>
+    <div class="time-grid" id="timeGrid"></div>
+    <div style="margin-top:14px;">
+      <div class="score-row">
+        <input type="number" id="scoreInput" placeholder="输入跳绳次数" min="0" max="999">
+        <span class="unit">次</span>
+        <button class="btn-save" id="saveBtn">保存成绩</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- PERSONAL BEST -->
+  <div class="card">
+    <div class="card-title">🏆 个人最高记录</div>
+    <div id="pbArea"><div class="pb-empty">请先选择成员</div></div>
+  </div>
+
+  <!-- HISTORY -->
+  <div class="card">
+    <div class="card-title">📋 测试记录</div>
+    <div class="filter-bar" id="filterBar"></div>
+    <div id="historyArea"></div>
+  </div>
+
+</div>
+
+<!-- ====== TOAST CONTAINER ====== -->
+<div class="toast-container" id="toastContainer"></div>
+
+<script>
+// ====== DATA ======
+const MEMBERS = [
+  { id: 'dad',   label: '粤k爸', emoji: '👨' },
+  { id: 'mom',   label: '闽A妈', emoji: '👩' },
+  { id: 'sis',   label: 'kitty姐', emoji: '🐱' },
+  { id: 'bro1',  label: 'sunny哥', emoji: '☀️' },
+  { id: 'bro2',  label: '狗弟', emoji: '🐶' },
+];
+const TIMES = [40, 60, 90];
+const SLOGANS = [
+  '🏃 运动创造价值，汗水铸就辉煌',
+  '💪 坚持就是胜利，跳跃永不停歇',
+  '🔥 每天跳一跳，健康活到老',
+  '🌟 突破自己，超越极限',
+  '⚡ 跳绳是最好的有氧运动',
+  '🎯 今天的努力是明天的实力',
+  '❤️ 汗水不会欺骗你',
+  '🏅 一分耕耘，一分收获',
+  '🌈 运动让生活更美好',
+  '💎 健康是最大的财富',
+  '🚀 为梦想跳跃，为健康加油',
+  '✨ 每一个跳跃都在塑造更好的自己',
+];
+
+const STORAGE_KEY = 'family_jump_rope_records';
+
+// ====== STATE ======
+let records = [];
+let selectedMember = null;
+let selectedTime = 40;
+let filterMember = null;
+
+// ====== INIT ======
+function init() {
+  loadRecords();
+  renderMembers();
+  renderTimes();
+  renderBanner();
+  renderFilterBar();
+  updateHistory();
+  updatePB();
+  bindEvents();
+  initMusic();
+}
+
+// ====== STORAGE ======
+function loadRecords() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    records = raw ? JSON.parse(raw) : [];
+  } catch { records = []; }
+}
+function saveRecords() {
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(records));
+}
+
+// ====== MEMBER RENDER ======
+function renderMembers() {
+  const grid = document.getElementById('memberGrid');
+  grid.innerHTML = MEMBERS.map(m => `
+    <button class="member-btn${selectedMember === m.id ? ' active' : ''}" data-id="${m.id}">
+      ${m.emoji}<br>${m.label}
+    </button>
+  `).join('');
+}
+
+// ====== TIME RENDER ======
+function renderTimes() {
+  const grid = document.getElementById('timeGrid');
+  grid.innerHTML = TIMES.map(t => `
+    <button class="time-btn${selectedTime === t ? ' active' : ''}" data-time="${t}">
+      ${t}秒
+    </button>
+  `).join('');
+}
+
+// ====== BANNER ======
+function renderBanner() {
+  const track = document.getElementById('bannerTrack');
+  // Duplicate for seamless loop
+  const items = [...SLOGANS, ...SLOGANS].map(s => `<span>${s}</span>`).join('');
+  track.innerHTML = items;
+}
+
+// ====== FILTER BAR ======
+function renderFilterBar() {
+  const bar = document.getElementById('filterBar');
+  let html = `<button class="filter-btn${filterMember === null ? ' active' : ''}" data-filter="">全部</button>`;
+  MEMBERS.forEach(m => {
+    html += `<button class="filter-btn${filterMember === m.id ? ' active' : ''}" data-filter="${m.id}">${m.emoji} ${m.label}</button>`;
+  });
+  bar.innerHTML = html;
+}
+
+// ====== PERSONAL BEST ======
+function updatePB() {
+  const area = document.getElementById('pbArea');
+  const member = selectedMember;
+  if (!member) {
+    area.innerHTML = `<div class="pb-empty">请先选择成员</div>`;
+    return;
+  }
+  const m = MEMBERS.find(x => x.id === member);
+  const memberRecords = records.filter(r => r.member === member);
+
+  area.innerHTML = `<div class="pb-member-name">${m.emoji} ${m.label}</div><div class="pb-grid">`;
+  TIMES.forEach(t => {
+    const tRecords = memberRecords.filter(r => r.time === t);
+    const best = tRecords.length ? Math.max(...tRecords.map(r => r.score)) : null;
+    area.innerHTML += `
+      <div class="pb-item">
+        <div class="pb-time">${t}秒</div>
+        <div class="pb-score">${best !== null ? best : '—'}<span class="pb-unit">${best !== null ? '次' : ''}</span></div>
+      </div>`;
+  });
+  area.innerHTML += `</div>`;
+}
+
+// ====== HISTORY ======
+function updateHistory() {
+  const area = document.getElementById('historyArea');
+  let filtered = filterMember
+    ? records.filter(r => r.member === filterMember)
+    : [...records];
+  filtered.sort((a, b) => b.timestamp - a.timestamp);
+
+  const total = records.length;
+  const statChips = document.querySelector('.stats-summary');
+  // stats summary injected before history if needed
+
+  if (filtered.length === 0) {
+    area.innerHTML = `<div class="history-empty"><span>📭</span>暂无记录，快去跳绳吧！</div>`;
+    return;
+  }
+
+  let html = `<div class="stats-summary">`;
+  html += `<span class="stat-chip">共 <strong>${total}</strong> 条记录</span>`;
+  if (filterMember) {
+    html += `<span class="stat-chip">当前筛选: <strong>${filtered.length}</strong> 条</span>`;
+  }
+  html += `</div>`;
+
+  html += `<ul class="history-list">`;
+  filtered.forEach(r => {
+    const m = MEMBERS.find(x => x.id === r.member);
+    const date = new Date(r.timestamp);
+    const dateStr = `${date.getFullYear()}-${String(date.getMonth()+1).padStart(2,'0')}-${String(date.getDate()).padStart(2,'0')}`;
+    const timeStr = `${String(date.getHours()).padStart(2,'0')}:${String(date.getMinutes()).padStart(2,'0')}`;
+    // avatar color based on member
+    const colors = { dad:'#3498db', mom:'#e84393', sis:'#00b894', bro1:'#fdcb6e', bro2:'#6c5ce7' };
+    const bgColor = colors[r.member] || '#888';
+
+    html += `
+      <li class="history-item" data-id="${r.id}">
+        <div class="hi-left">
+          <div class="hi-avatar" style="background:${bgColor}20;color:${bgColor}">${m ? m.emoji : '?'}</div>
+          <div class="hi-info">
+            <div class="hi-name">${m ? m.label : r.member}</div>
+            <div class="hi-meta">${dateStr} ${timeStr} · ${r.time}秒</div>
+          </div>
+        </div>
+        <div class="hi-score">${r.score}<span class="hi-unit"> 次</span></div>
+        <button class="btn-del" data-id="${r.id}" title="删除记录">✕</button>
+      </li>`;
+  });
+  html += `</ul>`;
+  area.innerHTML = html;
+}
+
+// ====== TOAST ======
+function showToast(msg, isDel = false) {
+  const container = document.getElementById('toastContainer');
+  const el = document.createElement('div');
+  el.className = `toast${isDel ? ' toast-del' : ''}`;
+  el.textContent = msg;
+  container.appendChild(el);
+  setTimeout(() => { if (el.parentNode) el.remove(); }, 2800);
+}
+
+// ====== CONFETTI ======
+function fireConfetti() {
+  const container = document.createElement('div');
+  container.className = 'confetti-container';
+  document.body.appendChild(container);
+  const colors = ['#FF6B35','#FFD700','#2ecc71','#3498db','#e84393','#fdcb6e','#6c5ce7','#ff7675'];
+  for (let i = 0; i < 50; i++) {
+    const piece = document.createElement('div');
+    piece.className = 'confetti-piece';
+    piece.style.left = Math.random() * 100 + '%';
+    piece.style.background = colors[Math.floor(Math.random() * colors.length)];
+    piece.style.width = (4 + Math.random() * 8) + 'px';
+    piece.style.height = (4 + Math.random() * 8) + 'px';
+    piece.style.borderRadius = Math.random() > 0.5 ? '50%' : '2px';
+    piece.style.animationDuration = (2 + Math.random() * 2) + 's';
+    piece.style.animationDelay = (Math.random() * 0.5) + 's';
+    container.appendChild(piece);
+  }
+  setTimeout(() => { if (container.parentNode) container.remove(); }, 4500);
+}
+
+// ====== EVENTS ======
+function bindEvents() {
+  // Member clicks
+  document.getElementById('memberGrid').addEventListener('click', e => {
+    const btn = e.target.closest('.member-btn');
+    if (!btn) return;
+    selectedMember = btn.dataset.id;
+    renderMembers();
+    updatePB();
+    // Auto-focus score input
+    setTimeout(() => document.getElementById('scoreInput').focus(), 100);
+  });
+
+  // Time clicks
+  document.getElementById('timeGrid').addEventListener('click', e => {
+    const btn = e.target.closest('.time-btn');
+    if (!btn) return;
+    selectedTime = parseInt(btn.dataset.time);
+    renderTimes();
+  });
+
+  // Filter clicks
+  document.getElementById('filterBar').addEventListener('click', e => {
+    const btn = e.target.closest('.filter-btn');
+    if (!btn) return;
+    filterMember = btn.dataset.filter || null;
+    renderFilterBar();
+    updateHistory();
+  });
+
+  // Save
+  document.getElementById('saveBtn').addEventListener('click', saveScore);
+  document.getElementById('scoreInput').addEventListener('keydown', e => {
+    if (e.key === 'Enter') saveScore();
+  });
+
+  // Delete (delegated)
+  document.getElementById('historyArea').addEventListener('click', e => {
+    const btn = e.target.closest('.btn-del');
+    if (!btn) return;
+    const id = btn.dataset.id;
+    deleteRecord(id);
+  });
+
+  window.addEventListener('storage', e => {
+    if (e.key === STORAGE_KEY) {
+      loadRecords();
+      updateHistory();
+      updatePB();
+    }
+  });
+}
+
+function saveScore() {
+  if (!selectedMember) { showToast('请先选择成员', false); return; }
+  const input = document.getElementById('scoreInput');
+  const val = parseInt(input.value);
+  if (isNaN(val) || val < 0 || val > 999) { showToast('请输入有效成绩 (0-999)', false); return; }
+
+  const record = {
+    id: Date.now().toString(36) + Math.random().toString(36).slice(2, 6),
+    member: selectedMember,
+    time: selectedTime,
+    score: val,
+    timestamp: Date.now(),
+  };
+  records.push(record);
+  saveRecords();
+  input.value = '';
+  input.focus();
+
+  // Check if personal best
+  const memberRecords = records.filter(r => r.member === selectedMember && r.time === selectedTime);
+  const best = Math.max(...memberRecords.map(r => r.score));
+  if (val >= best && memberRecords.filter(r => r.score >= val).length <= 1) {
+    // It may be the new best
+    const prevBest = memberRecords.filter(r => r.id !== record.id).length > 0
+      ? Math.max(...records.filter(r => r.member === selectedMember && r.time === selectedTime && r.id !== record.id).map(r => r.score))
+      : -1;
+    if (val > prevBest) {
+      fireConfetti();
+      const m = MEMBERS.find(x => x.id === selectedMember);
+      showToast(`🎉 ${m.label} ${selectedTime}秒新纪录：${val}次！`, false);
+    } else {
+      showToast(`✅ 成绩已保存：${val}次`, false);
+    }
+  } else {
+    showToast(`✅ 成绩已保存：${val}次`, false);
+  }
+
+  updateHistory();
+  updatePB();
+}
+
+function deleteRecord(id) {
+  const idx = records.findIndex(r => r.id === id);
+  if (idx === -1) return;
+  const r = records[idx];
+  const m = MEMBERS.find(x => x.id === r.member);
+  records.splice(idx, 1);
+  saveRecords();
+  showToast(`已删除 ${m ? m.label : ''} ${r.time}秒 · ${r.score}次`, true);
+  updateHistory();
+  updatePB();
+}
+
+// ====== MUSIC ENGINE (Web Audio API) ======
+let audioCtx = null;
+let isPlaying = false;
+let musicNodes = [];
+
+function initMusic() {
+  const toggle = document.getElementById('musicToggle');
+  toggle.addEventListener('click', toggleMusic);
+  // Start music on first user interaction
+  const startOnInteraction = () => {
+    if (!audioCtx && !isPlaying) {
+      startMusic();
+    }
+    document.removeEventListener('click', startOnInteraction);
+    document.removeEventListener('touchstart', startOnInteraction);
+  };
+  document.addEventListener('click', startOnInteraction);
+  document.addEventListener('touchstart', startOnInteraction);
+}
+
+function toggleMusic() {
+  if (isPlaying) {
+    stopMusic();
+  } else {
+    startMusic();
+  }
+}
+
+function startMusic() {
+  if (isPlaying) return;
+  try {
+    if (!audioCtx) {
+      audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+    }
+    if (audioCtx.state === 'suspended') {
+      audioCtx.resume();
+    }
+    // Build the rhythm track
+    buildTrack();
+    isPlaying = true;
+    document.getElementById('musicToggle').textContent = '🔊';
+  } catch(e) {
+    console.warn('Music engine error:', e);
+    document.getElementById('musicToggle').textContent = '🎵';
+  }
+}
+
+function stopMusic() {
+  musicNodes.forEach(n => {
+    try { n.stop(); } catch {}
+    try { n.disconnect(); } catch {}
+  });
+  musicNodes = [];
+  isPlaying = false;
+  document.getElementById('musicToggle').textContent = '🔇';
+}
+
+function buildTrack() {
+  if (!audioCtx) return;
+  const bpm = 140;
+  const beatDuration = 60 / bpm; // seconds per beat
+  const now = audioCtx.currentTime;
+
+  // --- Kick drum (every beat: 1, 2, 3, 4) ---
+  for (let bar = 0; bar < 64; bar++) {
+    for (let beat = 0; beat < 4; beat++) {
+      const t = now + bar * 4 * beatDuration + beat * beatDuration;
+      if (t > now + 30) break; // loop duration ~30s
+      playKick(t, 0.08);
+    }
+  }
+
+  // --- Snare (beats 2 and 4) ---
+  for (let bar = 0; bar < 64; bar++) {
+    for (let beat = 0; beat < 4; beat++) {
+      if (beat === 1 || beat === 3) {
+        const t = now + bar * 4 * beatDuration + beat * beatDuration;
+        if (t > now + 30) break;
+        playSnare(t, 0.06);
+      }
+    }
+  }
+
+  // --- Hi-hat (eighth notes) ---
+  for (let bar = 0; bar < 64; bar++) {
+    for (let i = 0; i < 8; i++) {
+      const t = now + bar * 4 * beatDuration + i * beatDuration / 2;
+      if (t > now + 30) break;
+      playHat(t, 0.03, i % 2 === 0 ? 0.15 : 0.08);
+    }
+  }
+
+  // --- Bass synth (simple root-fifth pattern) ---
+  const bassPattern = [110, 110, 110, 110, 130.81, 130.81, 130.81, 130.81]; // A2, C3
+  for (let bar = 0; bar < 16; bar++) {
+    for (let i = 0; i < bassPattern.length; i++) {
+      const t = now + bar * 4 * beatDuration + i * beatDuration / 2;
+      if (t > now + 16) break;
+      playBass(t, beatDuration * 0.45, bassPattern[i]);
+    }
+  }
+
+  // --- Chord pad (every 2 beats) ---
+  const chordFreqs = [261.63, 329.63, 392.00]; // C4, E4, G4
+  for (let bar = 0; bar < 16; bar++) {
+    for (let step = 0; step < 8; step += 2) {
+      const t = now + bar * 4 * beatDuration + step * beatDuration / 2;
+      if (t > now + 16) break;
+      chordFreqs.forEach(f => playPad(t, beatDuration * 1.8, f * 0.5));
+    }
+  }
+
+  // Schedule re-loop
+  setTimeout(() => {
+    if (isPlaying) {
+      stopMusic();
+      startMusic();
+    }
+  }, 28000);
+}
+
+function playKick(time, dur) {
+  if (!audioCtx) return;
+  const osc = audioCtx.createOscillator();
+  const gain = audioCtx.createGain();
+  osc.type = 'sine';
+  osc.frequency.setValueAtTime(150, time);
+  osc.frequency.exponentialRampToValueAtTime(40, time + dur);
+  gain.gain.setValueAtTime(0.7, time);
+  gain.gain.exponentialRampToValueAtTime(0.001, time + dur);
+  osc.connect(gain);
+  gain.connect(audioCtx.destination);
+  osc.start(time);
+  osc.stop(time + dur);
+  musicNodes.push(osc, gain);
+}
+
+function playSnare(time, dur) {
+  if (!audioCtx) return;
+  // Noise burst for snare
+  const bufferSize = audioCtx.sampleRate * dur;
+  const buffer = audioCtx.createBuffer(1, bufferSize, audioCtx.sampleRate);
+  const data = buffer.getChannelData(0);
+  for (let i = 0; i < bufferSize; i++) {
+    data[i] = (Math.random() * 2 - 1) * Math.exp(-i / (bufferSize * 0.08));
+  }
+  const noise = audioCtx.createBufferSource();
+  noise.buffer = buffer;
+  const gain = audioCtx.createGain();
+  gain.gain.setValueAtTime(0.5, time);
+  gain.gain.exponentialRampToValueAtTime(0.001, time + dur);
+  // Filter
+  const filter = audioCtx.createBiquadFilter();
+  filter.type = 'highpass';
+  filter.frequency.value = 2000;
+  noise.connect(filter);
+  filter.connect(gain);
+  gain.connect(audioCtx.destination);
+  noise.start(time);
+  noise.stop(time + dur);
+  musicNodes.push(noise, gain, filter);
+}
+
+function playHat(time, dur, vol) {
+  if (!audioCtx) return;
+  const bufferSize = audioCtx.sampleRate * dur;
+  const buffer = audioCtx.createBuffer(1, bufferSize, audioCtx.sampleRate);
+  const data = buffer.getChannelData(0);
+  for (let i = 0; i < bufferSize; i++) {
+    data[i] = (Math.random() * 2 - 1) * Math.exp(-i / (bufferSize * 0.02));
+  }
+  const noise = audioCtx.createBufferSource();
+  noise.buffer = buffer;
+  const gain = audioCtx.createGain();
+  gain.gain.setValueAtTime(vol, time);
+  gain.gain.exponentialRampToValueAtTime(0.001, time + dur);
+  const filter = audioCtx.createBiquadFilter();
+  filter.type = 'highpass';
+  filter.frequency.value = 5000;
+  noise.connect(filter);
+  filter.connect(gain);
+  gain.connect(audioCtx.destination);
+  noise.start(time);
+  noise.stop(time + dur);
+  musicNodes.push(noise, gain, filter);
+}
+
+function playBass(time, dur, freq) {
+  if (!audioCtx) return;
+  const osc = audioCtx.createOscillator();
+  const gain = audioCtx.createGain();
+  osc.type = 'sawtooth';
+  osc.frequency.setValueAtTime(freq, time);
+  gain.gain.setValueAtTime(0.2, time);
+  gain.gain.exponentialRampToValueAtTime(0.001, time + dur);
+  const filter = audioCtx.createBiquadFilter();
+  filter.type = 'lowpass';
+  filter.frequency.value = 400;
+  osc.connect(filter);
+  filter.connect(gain);
+  gain.connect(audioCtx.destination);
+  osc.start(time);
+  osc.stop(time + dur);
+  musicNodes.push(osc, gain, filter);
+}
+
+function playPad(time, dur, freq) {
+  if (!audioCtx) return;
+  const osc = audioCtx.createOscillator();
+  const gain = audioCtx.createGain();
+  osc.type = 'sine';
+  osc.frequency.setValueAtTime(freq, time);
+  gain.gain.setValueAtTime(0.05, time);
+  gain.gain.linearRampToValueAtTime(0.08, time + 0.05);
+  gain.gain.exponentialRampToValueAtTime(0.001, time + dur);
+  osc.connect(gain);
+  gain.connect(audioCtx.destination);
+  osc.start(time);
+  osc.stop(time + dur);
+  musicNodes.push(osc, gain);
+}
+
+// ====== START ======
+document.addEventListener('DOMContentLoaded', init);
+</script>
+</body>
+</html>
